@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maybe 展示站｜個人理財 App</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans TC",sans-serif;background:#0a1512;color:#e6f4ee;line-height:1.6}
+a{color:#6ee7b7}.wrap{max-width:1120px;margin:auto;padding:20px}.banner{background:#7c2d12;border:1px solid #fb923c;padding:14px 18px;border-radius:14px}
+h1{font-size:2.2rem;margin:.4em 0}.sub{color:#a7c4b5}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:18px 0}
+.card{background:#12241d;border:1px solid #234a3a;border-radius:16px;padding:18px}label{display:block;margin:10px 0 4px;color:#bfe3d2}
+input,select,button{width:100%;padding:10px;border-radius:10px;border:1px solid #2f6a50;background:#0c1c16;color:#fff;font-size:1rem}
+button{background:#059669;border:0;cursor:pointer;font-weight:700;margin-top:12px}button:hover{background:#047857}
+.out{background:#0c1c16;border-radius:10px;padding:12px;margin-top:12px;white-space:pre-wrap;min-height:54px}
+table{width:100%;border-collapse:collapse;font-size:.92rem}td,th{border-bottom:1px solid #234a3a;padding:7px;text-align:left}
+.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:.8rem}.ok{background:#14532d}.mock{background:#713f12}.block{background:#7f1d1d}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.kpi{background:#0c1c16;border-radius:12px;padding:12px;text-align:center}
+.kpi b{font-size:1.45rem;color:#6ee7b7;display:block}canvas{width:100%;height:200px;background:#0c1c16;border-radius:10px}small{color:#8fb3a2}
+.bar{height:16px;background:#0c1c16;border-radius:99px;overflow:hidden;margin:4px 0}.bar i{display:block;height:100%}</style></head><body><div class="wrap">
+<div class="banner"><b>⚠️ 誠實標示：</b>本站依原版公開文件／README 規格重現，<b>不是原版軟體</b>，未執行、未安裝原版。所有帳戶與數字為瀏覽器內示範資料，<b>不連真帳戶、不真付款、資料不外傳</b>（重新整理即重置）。原版 repo：<a href="https://github.com/maybe-finance/maybe" target="_blank" rel="noopener">github.com/maybe-finance/maybe</a>（約 54,132 星，ledger 2026-12-30）</div>
+<h1>🌱 Maybe 個人理財 App</h1><p class="sub">白話講：把銀行、信用卡、投資、房貸全部資產負債放在一個畫面看「淨資產多少」，記帳、看花費分類、做退休與買房目標預測。原版主打開源、可自架、資料自己掌握（Rails 全端 App）。</p>
+
+<div class="kpis" id="kpis"></div>
+<div class="grid">
+<section class="card"><h2>1️⃣ 帳戶總覽（核心迴圈）</h2><table id="accts"></table>
+<label>新增帳戶名稱</label><input id="newName" value="外幣帳戶">
+<label>類型</label><select id="newType"><option value="asset">資產</option><option value="debt">負債</option></select>
+<label>金額（NT$）</label><input type="number" id="newAmt" value="50000">
+<button id="btnAcct">＋ 新增帳戶（即時更新淨資產）</button></section>
+
+<section class="card"><h2>2️⃣ 記一筆交易</h2>
+<label>項目</label><input id="txName" value="午餐便當">
+<label>分類</label><select id="txCat"><option>餐飲</option><option>交通</option><option>居住</option><option>娛樂</option><option>收入</option><option>投資</option></select>
+<label>金額（支出填正數，收入選「收入」分類）</label><input type="number" id="txAmt" value="120" min="1">
+<button id="btnTx">＋ 記帳</button><div id="txList"></div></section>
+
+<section class="card"><h2>3️⃣ 本月花費分類</h2><div id="cats"></div><div class="out" id="catOut"></div></section>
+
+<section class="card"><h2>4️⃣ 投資配置</h2><canvas id="pie" width="420" height="200"></canvas><div class="out" id="pieOut"></div>
+<label>每月投入（NT$）</label><input type="number" id="invest" value="20000">
+<button id="btnAlloc">看配置建議（示意）</button></section>
+
+<section class="card"><h2>5️⃣ 退休／目標預測（複利）</h2>
+<label>目前資產（NT$）</label><input type="number" id="p0" value="800000">
+<label>每月存入（NT$）</label><input type="number" id="pm" value="20000">
+<label>年化報酬 %</label><input type="number" id="pr" value="6" step="0.5">
+<label>年數</label><input type="number" id="py" value="20" min="1" max="50">
+<button id="btnForecast">預測</button><canvas id="fc" width="460" height="200"></canvas><div class="out" id="fcOut"></div></section>
+
+<section class="card"><h2>6️⃣ 預算與淨資產走勢</h2>
+<label>本月預算（NT$）</label><input type="number" id="budget" value="40000">
+<button id="btnBudget">檢查預算使用率</button><div class="out" id="budgetOut"></div>
+<p><small>原版另有：銀行同步（Plaid 等）、CSV 匯入、規則自動分類、家庭成員、多幣別、AI 助理（Maybe AI）——本站狀態見下方清單。</small></p></section>
+</div>
+
+<section class="card"><h2>📋 規格覆蓋清單（依原版 README／文件盤點編號）</h2>
+<p><span class="tag ok">✅ 真能操作</span> <span class="tag mock">🟡 mock／子集</span> <span class="tag block">⛔ blocked</span></p>
+<table id="cov"><tr><th>#</th><th>原版規格項目</th><th>狀態</th><th>本站對應</th></tr></table><p id="covSum"></p></section>
+<footer><small>Maybe 原版：maybe-finance 開源個人理財（AGPL，ledger 記錄）。本站僅教學展示，非理財建議。</small></footer></div>
+<script>
+"use strict";const $=id=>document.getElementById(id);const fmt=n=>"NT$ "+Math.round(n).toLocaleString();
+let accounts=[{n:"薪轉帳戶",t:"asset",a:186000},{n:"證券戶（ETF）",t:"asset",a:920000},{n:"緊急預備金",t:"asset",a:300000},
+{n:"信用卡未繳",t:"debt",a:28400},{n:"房貸餘額",t:"debt",a:4200000}];
+let txs=[{n:"薪水入帳",c:"收入",a:68000},{n:"房租/房貸",c:"居住",a:22000},{n:"超市採買",c:"餐飲",a:3400},
+{n:"捷運月票",c:"交通",a:1200},{n:"串流訂閱",c:"娛樂",a:390},{n:"ETF 定期定額",c:"投資",a:20000}];
+function render(){const asset=accounts.filter(a=>a.t==="asset").reduce((s,a)=>s+a.a,0),
+debt=accounts.filter(a=>a.t==="debt").reduce((s,a)=>s+a.a,0),net=asset-debt;
+const inc=txs.filter(t=>t.c==="收入").reduce((s,t)=>s+t.a,0),exp=txs.filter(t=>t.c!=="收入").reduce((s,t)=>s+t.a,0);
+$("kpis").innerHTML=[["淨資產",fmt(net)],["總資產",fmt(asset)],["總負債",fmt(debt)],["本月結餘",fmt(inc-exp)]]
+.map(k=>`<div class="kpi"><b>${k[1]}</b>${k[0]}</div>`).join("");
+$("accts").innerHTML="<tr><th>帳戶</th><th>類型</th><th>金額</th></tr>"+accounts.map(a=>
+`<tr><td>${a.n}</td><td>${a.t==="asset"?"資產":"負債"}</td><td>${fmt(a.a)}</td></tr>`).join("");
+$("txList").innerHTML="<table><tr><th>項目</th><th>分類</th><th>金額</th></tr>"+txs.slice(0,8).map(t=>
+`<tr><td>${t.n}</td><td>${t.c}</td><td>${t.c==="收入"?"+":"-"}${fmt(t.a)}</td></tr>`).join("")+"</table>";
+const cats={};txs.filter(t=>t.c!=="收入").forEach(t=>cats[t.c]=(cats[t.c]||0)+t.a);
+const max=Math.max(...Object.values(cats),1),colors={餐飲:"#34d399",交通:"#38bdf8",居住:"#fbbf24",娛樂:"#f472b6",投資:"#a78bfa"};
+$("cats").innerHTML=Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([c,v])=>
+`<div>${c} ${fmt(v)}<div class="bar"><i style="width:${v/max*100}%;background:${colors[c]||"#94a3b8"}"></i></div></div>`).join("");
+$("catOut").textContent=`本月支出合計 ${fmt(exp)}，收入 ${fmt(inc)}，儲蓄率 ${inc?Math.round((inc-exp)/inc*100):0}%。`;}
+$("btnAcct").onclick=()=>{accounts.push({n:$("newName").value||"未命名",t:$("newType").value,a:Math.abs(+$("newAmt").value||0)});render();};
+$("btnTx").onclick=()=>{txs.unshift({n:$("txName").value||"未命名",c:$("txCat").value,a:Math.abs(+$("txAmt").value||0)});render();};
+const ALLOC=[["全球股票 ETF",55,"#34d399"],["債券 ETF",25,"#38bdf8"],["現金/預備金",15,"#fbbf24"],["其他（REITs等）",5,"#f472b6"]];
+function pie(){const ctx=$("pie").getContext("2d");ctx.clearRect(0,0,420,200);let ang=-Math.PI/2;
+ALLOC.forEach(([n,p,c])=>{const a2=ang+p/100*Math.PI*2;ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(110,100);
+ctx.arc(110,100,82,ang,a2);ctx.fill();ang=a2;});
+ctx.font="14px sans-serif";ALLOC.forEach(([n,p,c],i)=>{ctx.fillStyle=c;ctx.fillRect(220,45+i*34,14,14);
+ctx.fillStyle="#e6f4ee";ctx.fillText(`${n} ${p}%`,242,58+i*34);});}pie();
+$("btnAlloc").onclick=()=>{const m=+$("invest").value||0;
+$("pieOut").textContent="每月 "+fmt(m)+" 依示意配置拆分：\n"+ALLOC.map(([n,p])=>`${n}：${fmt(m*p/100)}`).join("\n")+"\n（示意配置，非投資建議；原版呈現你的真實持倉配置）";};
+$("btnForecast").onclick=()=>{let bal=+$("p0").value||0;const pm=+$("pm").value||0,r=(+$("pr").value||0)/100/12,years=+$("py").value||1;
+const pts=[bal];for(let y=0;y<years;y++){for(let m=0;m<12;m++)bal=bal*(1+r)+pm;pts.push(bal);}
+const ctx=$("fc").getContext("2d");ctx.clearRect(0,0,460,200);const mx=Math.max(...pts);
+ctx.strokeStyle="#34d399";ctx.lineWidth=2.5;ctx.beginPath();
+pts.forEach((v,i)=>{const x=25+i*(415/(pts.length-1)),y=185-v/mx*165;i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();
+ctx.fillStyle="#a7c4b5";ctx.fillText("資產成長曲線（複利示意）",25,18);
+$("fcOut").textContent=`${years} 年後預估：${fmt(bal)}（本金投入 ${fmt((+$("p0").value||0)+pm*12*years)}，差額為複利效果）。報酬率為假設，不保證。`;};
+$("btnBudget").onclick=()=>{const exp=txs.filter(t=>t.c!=="收入").reduce((s,t)=>s+t.a,0),b=+$("budget").value||1;
+$("budgetOut").textContent=`本月已花 ${fmt(exp)}／預算 ${fmt(b)}，使用率 ${Math.round(exp/b*100)}%${exp>b?" ⚠️ 已超支":" ✅ 還在預算內"}。`;};
+const COV=[["淨資產總覽（資產-負債）","ok","KPI 即時計算"],["多帳戶管理（銀行/投資/貸款）","ok","可新增帳戶"],["交易記帳與列表","ok","可新增交易"],["花費分類分析","ok","分類長條圖"],["投資持倉與配置圖","mock","示意配置圓餅圖"],["退休/目標複利預測","ok","真複利計算＋曲線"],["預算管理","ok","使用率檢查"],["銀行自動同步（Plaid 等）","block","不連真帳戶"],["CSV 匯入交易","mock","未做檔案解析"],["自動分類規則","mock","手選分類代替"],["多幣別換算","mock","僅 NT$ 子集"],["房產/車輛等實物資產估值","mock","以帳戶金額代替"],["家庭成員共享","block","無帳號系統"],["AI 理財助理問答","block","未串 LLM"],["自架部署（Rails/Docker）","block","不執行不安裝原版"],["資料匯出/備份","mock","重新整理即重置"],["定期交易/帳單提醒","mock","僅標示"],["信用卡還款追蹤","mock","負債帳戶代替"]];
+$("cov").innerHTML+=COV.map((c,i)=>`<tr><td>${i+1}</td><td>${c[0]}</td><td>${c[1]==="ok"?"✅ 真能操作":c[1]==="mock"?"🟡 mock/子集":"⛔ blocked"}</td><td>${c[2]}</td></tr>`).join("");
+const n=s=>COV.filter(c=>c[1]===s).length;$("covSum").textContent=`共 ${COV.length} 項：✅ ${n("ok")}、🟡 ${n("mock")}、⛔ ${n("block")}。`;
+render();$("btnAlloc").click();$("btnForecast").click();
+</script></body></html>
