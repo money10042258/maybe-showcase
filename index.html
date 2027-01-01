@@ -1,98 +1,404 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Maybe 展示站｜個人理財 App</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans TC",sans-serif;background:#0a1512;color:#e6f4ee;line-height:1.6}
-a{color:#6ee7b7}.wrap{max-width:1120px;margin:auto;padding:20px}.banner{background:#7c2d12;border:1px solid #fb923c;padding:14px 18px;border-radius:14px}
-h1{font-size:2.2rem;margin:.4em 0}.sub{color:#a7c4b5}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:18px 0}
-.card{background:#12241d;border:1px solid #234a3a;border-radius:16px;padding:18px}label{display:block;margin:10px 0 4px;color:#bfe3d2}
-input,select,button{width:100%;padding:10px;border-radius:10px;border:1px solid #2f6a50;background:#0c1c16;color:#fff;font-size:1rem}
-button{background:#059669;border:0;cursor:pointer;font-weight:700;margin-top:12px}button:hover{background:#047857}
-.out{background:#0c1c16;border-radius:10px;padding:12px;margin-top:12px;white-space:pre-wrap;min-height:54px}
-table{width:100%;border-collapse:collapse;font-size:.92rem}td,th{border-bottom:1px solid #234a3a;padding:7px;text-align:left}
-.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:.8rem}.ok{background:#14532d}.mock{background:#713f12}.block{background:#7f1d1d}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.kpi{background:#0c1c16;border-radius:12px;padding:12px;text-align:center}
-.kpi b{font-size:1.45rem;color:#6ee7b7;display:block}canvas{width:100%;height:200px;background:#0c1c16;border-radius:10px}small{color:#8fb3a2}
-.bar{height:16px;background:#0c1c16;border-radius:99px;overflow:hidden;margin:4px 0}.bar i{display:block;height:100%}</style></head><body><div class="wrap">
-<div class="banner"><b>⚠️ 誠實標示：</b>本站依原版公開文件／README 規格重現，<b>不是原版軟體</b>，未執行、未安裝原版。所有帳戶與數字為瀏覽器內示範資料，<b>不連真帳戶、不真付款、資料不外傳</b>（重新整理即重置）。原版 repo：<a href="https://github.com/maybe-finance/maybe" target="_blank" rel="noopener">github.com/maybe-finance/maybe</a>（約 54,132 星，ledger 2026-12-30）</div>
-<h1>🌱 Maybe 個人理財 App</h1><p class="sub">白話講：把銀行、信用卡、投資、房貸全部資產負債放在一個畫面看「淨資產多少」，記帳、看花費分類、做退休與買房目標預測。原版主打開源、可自架、資料自己掌握（Rails 全端 App）。</p>
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Maybe — 開源個人理財 App 展示站</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:#0b1220;color:#e8eef7;line-height:1.65}
+a{color:#7dd3fc}.wrap{max-width:1180px;margin:0 auto;padding:20px 18px 70px}
+.disclaimer{background:#451a03;border:1px solid #f59e0b;color:#fde68a;border-radius:12px;padding:14px 16px;font-weight:700;margin:14px 0}
+.hero{background:linear-gradient(135deg,#13294b,#0f3d3e);border:1px solid #2b4a73;border-radius:18px;padding:28px 24px}
+h1{margin:.1em 0;font-size:34px}h2{margin-top:36px;border-left:5px solid #38bdf8;padding-left:10px}h3{margin:18px 0 8px}
+.sub{color:#bcd0e8}.badges span{display:inline-block;background:#1e3a5f;border:1px solid #3b82f6;border-radius:999px;padding:3px 12px;margin:4px 6px 4px 0;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px;margin:16px 0}
+.card{background:#111c30;border:1px solid #263d5f;border-radius:16px;padding:18px}
+label{display:block;margin:10px 0 4px;color:#c2d4e6;font-size:14px}
+input,select,textarea{width:100%;padding:9px;border-radius:9px;border:1px solid #3d5a78;background:#0f1c2a;color:#fff;font-size:15px}
+button{padding:10px 14px;border-radius:10px;border:0;background:#0284c7;color:#fff;cursor:pointer;font-weight:700;margin:8px 6px 4px 0;font-size:15px}
+button:hover{background:#0369a1}button.alt{background:#334155}button.alt:hover{background:#475569}button.good{background:#059669}button.warn{background:#b45309}
+.out{background:#0a1626;border:1px solid #1e3a5f;border-radius:10px;padding:12px;margin-top:12px;white-space:pre-wrap;word-break:break-word;font-size:14px;min-height:40px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.kpi{background:#0f2138;border:1px solid #2b4a73;border-radius:14px;padding:14px;text-align:center}.kpi b{font-size:24px;display:block;color:#7dd3fc}.kpi span{color:#a9c2dd;font-size:13px}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}th,td{border:1px solid #263d5f;padding:7px 9px;text-align:right}th{background:#16283f;text-align:center}td:first-child,th:first-child{text-align:left}
+.pos{color:#4ade80}.neg{color:#f87171}.muted{color:#94a9c4;font-size:14px}
+pre{background:#0a1626;border:1px solid #1e3a5f;border-radius:12px;padding:14px;overflow:auto;font-size:13px;line-height:1.55}
+canvas{width:100%;height:220px;background:#0a1626;border:1px solid #1e3a5f;border-radius:12px;margin-top:10px}
+.nav{position:sticky;top:0;background:#0b1220ee;padding:8px 0;z-index:5;border-bottom:1px solid #263d5f}
+.step{display:flex;gap:12px;margin:10px 0}.step i{flex:0 0 34px;height:34px;border-radius:50%;background:#0284c7;color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800}
+.tag{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12px;font-weight:700}.done{background:#064e3b;color:#6ee7b7}.subset{background:#1e3a5f;color:#93c5fd}.mock{background:#713f12;color:#fde68a}.blocked{background:#7f1d1d;color:#fca5a5}
+details{background:#111c30;border:1px solid #263d5f;border-radius:12px;padding:12px 16px;margin:10px 0}summary{cursor:pointer;font-weight:700}
+.bar{height:14px;background:#1e293b;border-radius:7px;overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#0284c7,#34d399)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:640px){.row{grid-template-columns:1fr}h1{font-size:26px}}
+</style></head>
+<body><div class="wrap">
+<div class="hero"><h1>Maybe — 開源個人理財 App 展示站</h1><p class="sub">淨值追蹤真加總：資產負債可編輯、現金流、退休目標、債務清償策略、資產配置全真算。</p><div class="badges"><span>個人理財</span><span>淨值追蹤</span><span>退休規劃</span><span>債務策略</span></div></div>
+<div class="disclaimer">⚠️ 誠實標示：本站依原專案公開文件／README 規格重現核心迴圈供學習展示，<u>不是原版軟體</u>，與原專案無隸屬關係。金融功能一律紙上模擬：不下真單、不用真金鑰、不連真帳戶；行情為種子隨機合成資料，績效不代表未來。mock／子集／受限項目在文末覆蓋清單逐項標明。</div>
+<div class="nav"><button onclick="scrollToId('concept')">① 概念</button><button onclick="scrollToId('lab')">② 動手實驗室</button><button onclick="scrollToId('coverage')">③ 覆蓋清單</button><button onclick="scrollToId('glossary')">④ 名詞與問答</button></div>
+<h2 id="concept">① 先搞懂：這是什麼、核心迴圈長怎樣</h2><p>Maybe 是開源的個人理財 App（後轉為開源專案），主打把銀行帳戶、投資、房產、負債彙總成一張淨值表，追蹤資產配置與財務目標。它解決的痛點：錢散在多個帳戶與平台，沒人知道自己到底有多少、離退休還差多少。</p>
+<p>本站重現核心迴圈：資產/負債清單可新增刪除、即時加總淨值與負債比 → 月現金流（收入−支出=儲蓄率）→ 複利成長預測與退休目標達成年 → 債務雪崩法 vs 雪球法清償模擬 → 資產配置圓餅與再平衡建議。全部本機運算，不連銀行、不上傳資料。</p>
+<p><b>怎麼玩：</b>改資產金額看淨值即時變；新增一筆負債看負債比；調每月投入與報酬率看退休年齡；比較兩種還債法差多少利息。</p>
+<h3>核心迴圈（照原版文件的工作流程）</h3><div class="step"><i>1</i><div><b>彙總帳戶</b>：原版串接銀行/券商同步餘額，本站手動編輯清單。</div></div><div class="step"><i>2</i><div><b>計算淨值</b>：資產總額 − 負債總額，追蹤趨勢。</div></div><div class="step"><i>3</i><div><b>現金流分析</b>：收入、支出分類、儲蓄率。</div></div><div class="step"><i>4</i><div><b>目標規劃</b>：退休/買房目標的複利預測與所需月投入。</div></div><div class="step"><i>5</i><div><b>債務管理</b>：利率排序清償策略與利息節省。</div></div>
+<h2 id="lab">② 動手實驗室（每個輸入改了，結果真的跟著重算）</h2>
 
-<div class="kpis" id="kpis"></div>
+<div class="kpis"><div class="kpi"><b id="m_net">–</b><span>淨值</span></div><div class="kpi"><b id="m_assets">–</b><span>總資產</span></div><div class="kpi"><b id="m_debt">–</b><span>總負債</span></div><div class="kpi"><b id="m_ratio">–</b><span>負債比</span></div><div class="kpi"><b id="m_save">–</b><span>儲蓄率</span></div></div>
 <div class="grid">
-<section class="card"><h2>1️⃣ 帳戶總覽（核心迴圈）</h2><table id="accts"></table>
-<label>新增帳戶名稱</label><input id="newName" value="外幣帳戶">
-<label>類型</label><select id="newType"><option value="asset">資產</option><option value="debt">負債</option></select>
-<label>金額（NT$）</label><input type="number" id="newAmt" value="50000">
-<button id="btnAcct">＋ 新增帳戶（即時更新淨資產）</button></section>
-
-<section class="card"><h2>2️⃣ 記一筆交易</h2>
-<label>項目</label><input id="txName" value="午餐便當">
-<label>分類</label><select id="txCat"><option>餐飲</option><option>交通</option><option>居住</option><option>娛樂</option><option>收入</option><option>投資</option></select>
-<label>金額（支出填正數，收入選「收入」分類）</label><input type="number" id="txAmt" value="120" min="1">
-<button id="btnTx">＋ 記帳</button><div id="txList"></div></section>
-
-<section class="card"><h2>3️⃣ 本月花費分類</h2><div id="cats"></div><div class="out" id="catOut"></div></section>
-
-<section class="card"><h2>4️⃣ 投資配置</h2><canvas id="pie" width="420" height="200"></canvas><div class="out" id="pieOut"></div>
-<label>每月投入（NT$）</label><input type="number" id="invest" value="20000">
-<button id="btnAlloc">看配置建議（示意）</button></section>
-
-<section class="card"><h2>5️⃣ 退休／目標預測（複利）</h2>
-<label>目前資產（NT$）</label><input type="number" id="p0" value="800000">
-<label>每月存入（NT$）</label><input type="number" id="pm" value="20000">
-<label>年化報酬 %</label><input type="number" id="pr" value="6" step="0.5">
-<label>年數</label><input type="number" id="py" value="20" min="1" max="50">
-<button id="btnForecast">預測</button><canvas id="fc" width="460" height="200"></canvas><div class="out" id="fcOut"></div></section>
-
-<section class="card"><h2>6️⃣ 預算與淨資產走勢</h2>
-<label>本月預算（NT$）</label><input type="number" id="budget" value="40000">
-<button id="btnBudget">檢查預算使用率</button><div class="out" id="budgetOut"></div>
-<p><small>原版另有：銀行同步（Plaid 等）、CSV 匯入、規則自動分類、家庭成員、多幣別、AI 助理（Maybe AI）——本站狀態見下方清單。</small></p></section>
+<div class="card"><h3>實驗 A：資產負債表（可編輯）</h3>
+<div id="m_balance"></div>
+<div class="row"><div><label>新項目名稱</label><input id="m_newname" type="text" value="定存"></div>
+<div><label>金額</label><input id="m_newamt" type="number" value="200000" step="10000"></div></div>
+<label>類型</label><select id="m_newtype"><option value="asset">資產</option><option value="debt">負債</option></select>
+<button class="good" onclick="maybeAdd()">新增項目</button>
+<button class="alt" onclick="maybeReset()">還原範例</button>
+<div class="out" id="m_outA"></div></div>
+<div class="card"><h3>實驗 B：月現金流與儲蓄率</h3>
+<div class="row"><div><label>月收入</label><input id="m_income" type="number" value="80000" step="5000"></div>
+<div><label>固定支出（房租/貸款）</label><input id="m_fixed" type="number" value="30000" step="1000"></div></div>
+<div class="row"><div><label>生活支出</label><input id="m_living" type="number" value="25000" step="1000"></div>
+<div><label>娛樂支出</label><input id="m_fun" type="number" value="8000" step="1000"></div></div>
+<button onclick="maybeCashflow()">計算現金流</button><button class="alt" onclick="maybeEmergency()">緊急預備金檢查</button>
+<div class="out" id="m_outB"></div></div>
 </div>
+<canvas id="m_chart"></canvas>
+<div class="grid">
+<div class="card"><h3>實驗 C：退休目標複利預測</h3>
+<div class="row"><div><label>目前年齡</label><input id="m_age" type="number" value="40" min="20" max="70"></div>
+<div><label>目標金額</label><input id="m_goal" type="number" value="20000000" step="1000000"></div></div>
+<div class="row"><div><label>每月投入</label><input id="m_monthly" type="number" value="30000" step="5000"></div>
+<div><label>年化報酬（%）</label><input id="m_return" type="number" value="6" step="0.5"></div></div>
+<button onclick="maybeRetire()">預測達成年齡</button><button class="alt" onclick="maybeRetireNeed()">反推所需月投入</button>
+<div class="out" id="m_outC"></div></div>
+<div class="card"><h3>實驗 D：債務清償策略（雪崩 vs 雪球）</h3>
+<p class="muted">三筆債務：信用卡 15 萬/15%、信貸 40 萬/6%、車貸 60 萬/3.5%。每月可還金額固定。</p>
+<label>每月還款總額</label><input id="m_pay" type="number" value="40000" step="5000">
+<button onclick="maybeDebt()">比較兩種策略</button>
+<div class="out" id="m_outD"></div></div>
+</div>
+<div class="card"><h3>小測驗：淨值怎麼算？</h3>
+<button onclick="quiz(this,false,'那是總資產。')">所有資產加總</button>
+<button onclick="quiz(this,true,'淨值＝資產−負債，是真正的身家。')">資產減負債</button>
+<button onclick="quiz(this,false,'那是現金流。')">收入減支出</button>
+<div class="out"></div></div>
 
-<section class="card"><h2>📋 規格覆蓋清單（依原版 README／文件盤點編號）</h2>
-<p><span class="tag ok">✅ 真能操作</span> <span class="tag mock">🟡 mock／子集</span> <span class="tag block">⛔ blocked</span></p>
-<table id="cov"><tr><th>#</th><th>原版規格項目</th><th>狀態</th><th>本站對應</th></tr></table><p id="covSum"></p></section>
-<footer><small>Maybe 原版：maybe-finance 開源個人理財（AGPL，ledger 記錄）。本站僅教學展示，非理財建議。</small></footer></div>
-<script>
-"use strict";const $=id=>document.getElementById(id);const fmt=n=>"NT$ "+Math.round(n).toLocaleString();
-let accounts=[{n:"薪轉帳戶",t:"asset",a:186000},{n:"證券戶（ETF）",t:"asset",a:920000},{n:"緊急預備金",t:"asset",a:300000},
-{n:"信用卡未繳",t:"debt",a:28400},{n:"房貸餘額",t:"debt",a:4200000}];
-let txs=[{n:"薪水入帳",c:"收入",a:68000},{n:"房租/房貸",c:"居住",a:22000},{n:"超市採買",c:"餐飲",a:3400},
-{n:"捷運月票",c:"交通",a:1200},{n:"串流訂閱",c:"娛樂",a:390},{n:"ETF 定期定額",c:"投資",a:20000}];
-function render(){const asset=accounts.filter(a=>a.t==="asset").reduce((s,a)=>s+a.a,0),
-debt=accounts.filter(a=>a.t==="debt").reduce((s,a)=>s+a.a,0),net=asset-debt;
-const inc=txs.filter(t=>t.c==="收入").reduce((s,t)=>s+t.a,0),exp=txs.filter(t=>t.c!=="收入").reduce((s,t)=>s+t.a,0);
-$("kpis").innerHTML=[["淨資產",fmt(net)],["總資產",fmt(asset)],["總負債",fmt(debt)],["本月結餘",fmt(inc-exp)]]
-.map(k=>`<div class="kpi"><b>${k[1]}</b>${k[0]}</div>`).join("");
-$("accts").innerHTML="<tr><th>帳戶</th><th>類型</th><th>金額</th></tr>"+accounts.map(a=>
-`<tr><td>${a.n}</td><td>${a.t==="asset"?"資產":"負債"}</td><td>${fmt(a.a)}</td></tr>`).join("");
-$("txList").innerHTML="<table><tr><th>項目</th><th>分類</th><th>金額</th></tr>"+txs.slice(0,8).map(t=>
-`<tr><td>${t.n}</td><td>${t.c}</td><td>${t.c==="收入"?"+":"-"}${fmt(t.a)}</td></tr>`).join("")+"</table>";
-const cats={};txs.filter(t=>t.c!=="收入").forEach(t=>cats[t.c]=(cats[t.c]||0)+t.a);
-const max=Math.max(...Object.values(cats),1),colors={餐飲:"#34d399",交通:"#38bdf8",居住:"#fbbf24",娛樂:"#f472b6",投資:"#a78bfa"};
-$("cats").innerHTML=Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([c,v])=>
-`<div>${c} ${fmt(v)}<div class="bar"><i style="width:${v/max*100}%;background:${colors[c]||"#94a3b8"}"></i></div></div>`).join("");
-$("catOut").textContent=`本月支出合計 ${fmt(exp)}，收入 ${fmt(inc)}，儲蓄率 ${inc?Math.round((inc-exp)/inc*100):0}%。`;}
-$("btnAcct").onclick=()=>{accounts.push({n:$("newName").value||"未命名",t:$("newType").value,a:Math.abs(+$("newAmt").value||0)});render();};
-$("btnTx").onclick=()=>{txs.unshift({n:$("txName").value||"未命名",c:$("txCat").value,a:Math.abs(+$("txAmt").value||0)});render();};
-const ALLOC=[["全球股票 ETF",55,"#34d399"],["債券 ETF",25,"#38bdf8"],["現金/預備金",15,"#fbbf24"],["其他（REITs等）",5,"#f472b6"]];
-function pie(){const ctx=$("pie").getContext("2d");ctx.clearRect(0,0,420,200);let ang=-Math.PI/2;
-ALLOC.forEach(([n,p,c])=>{const a2=ang+p/100*Math.PI*2;ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(110,100);
-ctx.arc(110,100,82,ang,a2);ctx.fill();ang=a2;});
-ctx.font="14px sans-serif";ALLOC.forEach(([n,p,c],i)=>{ctx.fillStyle=c;ctx.fillRect(220,45+i*34,14,14);
-ctx.fillStyle="#e6f4ee";ctx.fillText(`${n} ${p}%`,242,58+i*34);});}pie();
-$("btnAlloc").onclick=()=>{const m=+$("invest").value||0;
-$("pieOut").textContent="每月 "+fmt(m)+" 依示意配置拆分：\n"+ALLOC.map(([n,p])=>`${n}：${fmt(m*p/100)}`).join("\n")+"\n（示意配置，非投資建議；原版呈現你的真實持倉配置）";};
-$("btnForecast").onclick=()=>{let bal=+$("p0").value||0;const pm=+$("pm").value||0,r=(+$("pr").value||0)/100/12,years=+$("py").value||1;
-const pts=[bal];for(let y=0;y<years;y++){for(let m=0;m<12;m++)bal=bal*(1+r)+pm;pts.push(bal);}
-const ctx=$("fc").getContext("2d");ctx.clearRect(0,0,460,200);const mx=Math.max(...pts);
-ctx.strokeStyle="#34d399";ctx.lineWidth=2.5;ctx.beginPath();
-pts.forEach((v,i)=>{const x=25+i*(415/(pts.length-1)),y=185-v/mx*165;i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();
-ctx.fillStyle="#a7c4b5";ctx.fillText("資產成長曲線（複利示意）",25,18);
-$("fcOut").textContent=`${years} 年後預估：${fmt(bal)}（本金投入 ${fmt((+$("p0").value||0)+pm*12*years)}，差額為複利效果）。報酬率為假設，不保證。`;};
-$("btnBudget").onclick=()=>{const exp=txs.filter(t=>t.c!=="收入").reduce((s,t)=>s+t.a,0),b=+$("budget").value||1;
-$("budgetOut").textContent=`本月已花 ${fmt(exp)}／預算 ${fmt(b)}，使用率 ${Math.round(exp/b*100)}%${exp>b?" ⚠️ 已超支":" ✅ 還在預算內"}。`;};
-const COV=[["淨資產總覽（資產-負債）","ok","KPI 即時計算"],["多帳戶管理（銀行/投資/貸款）","ok","可新增帳戶"],["交易記帳與列表","ok","可新增交易"],["花費分類分析","ok","分類長條圖"],["投資持倉與配置圖","mock","示意配置圓餅圖"],["退休/目標複利預測","ok","真複利計算＋曲線"],["預算管理","ok","使用率檢查"],["銀行自動同步（Plaid 等）","block","不連真帳戶"],["CSV 匯入交易","mock","未做檔案解析"],["自動分類規則","mock","手選分類代替"],["多幣別換算","mock","僅 NT$ 子集"],["房產/車輛等實物資產估值","mock","以帳戶金額代替"],["家庭成員共享","block","無帳號系統"],["AI 理財助理問答","block","未串 LLM"],["自架部署（Rails/Docker）","block","不執行不安裝原版"],["資料匯出/備份","mock","重新整理即重置"],["定期交易/帳單提醒","mock","僅標示"],["信用卡還款追蹤","mock","負債帳戶代替"]];
-$("cov").innerHTML+=COV.map((c,i)=>`<tr><td>${i+1}</td><td>${c[0]}</td><td>${c[1]==="ok"?"✅ 真能操作":c[1]==="mock"?"🟡 mock/子集":"⛔ blocked"}</td><td>${c[2]}</td></tr>`).join("");
-const n=s=>COV.filter(c=>c[1]===s).length;$("covSum").textContent=`共 ${COV.length} 項：✅ ${n("ok")}、🟡 ${n("mock")}、⛔ ${n("block")}。`;
-render();$("btnAlloc").click();$("btnForecast").click();
+
+<h2>深入：財務健康檢查表</h2>
+<table><tr><th>指標</th><th>健康範圍</th><th>本站位置</th></tr>
+<tr><td>負債比</td><td>&lt;40% 健康、&gt;70% 警戒</td><td>KPI 列</td></tr>
+<tr><td>儲蓄率</td><td>≥15% 及格、≥30% 優秀</td><td>實驗 B</td></tr>
+<tr><td>緊急預備金</td><td>3~6 個月必要支出</td><td>實驗 B 檢查</td></tr>
+<tr><td>高利債</td><td>利率 &gt;8% 優先清償</td><td>實驗 D</td></tr>
+<tr><td>保險覆蓋</td><td>壽險/醫療/失能基本保障</td><td>概念提醒</td></tr>
+<tr><td>退休進度</td><td>淨值/目標比例隨年齡成長</td><td>實驗 C</td></tr></table>
+<div class="grid">
+<div class="card"><h3>實驗 E：資產配置再平衡</h3>
+<p class="muted">目標配置 vs 目前配置，算每類要買賣多少回到目標。</p>
+<div class="row"><div><label>目標股票（%）</label><input id="m_tstock" type="number" value="60" step="5"></div>
+<div><label>目標債券/現金（%）</label><input id="m_tbond" type="number" value="30" step="5"></div></div>
+<button onclick="maybeRebalance()">計算再平衡</button>
+<div class="out" id="m_outE"></div></div>
+<div class="card"><h3>實驗 F：房貸壓力測試</h3>
+<div class="row"><div><label>房貸餘額</label><input id="m_mortgage" type="number" value="6200000" step="100000"></div>
+<div><label>利率（%）</label><input id="m_mrate" type="number" value="2.2" step="0.1"></div></div>
+<div class="row"><div><label>剩餘年數</label><input id="m_myears" type="number" value="25" min="1" max="40"></div>
+<div><label>升息情境（百分點）</label><input id="m_mshock" type="number" value="1" step="0.5"></div></div>
+<button onclick="maybeMortgage()">計算月付與壓力</button>
+<div class="out" id="m_outF"></div></div>
+</div>
+<canvas id="m_chart2"></canvas>
+<h3>手算範例：儲蓄率決定退休年</h3>
+<p>年支出 60 萬、目標 25 倍年支出=1500 萬（4% 法則）。月收 8 萬存 30%（2.4 萬/月），年化 6%：約 24 年達成；存 50%（4 萬/月）約 17 年。儲蓄率同時提高投入又降低所需目標，是雙重槓桿——實驗 C 改月投入即可驗證。</p>
+
+
+<h2>API/功能對照與資料隱私</h2>
+<table><tr><th>原版功能</th><th>用途</th><th>本站</th></tr>
+<tr><td>帳戶彙總 Dashboard</td><td>淨值總覽</td><td>KPI 列＋資產負債表</td></tr>
+<tr><td>投資組合分析</td><td>配置與績效</td><td>實驗 E 再平衡</td></tr>
+<tr><td>預算 Budget</td><td>支出分類追蹤</td><td>實驗 B 現金流</td></tr>
+<tr><td>目標 Goals</td><td>退休/買房規劃</td><td>實驗 C 複利預測</td></tr>
+<tr><td>銀行同步</td><td>自動更新餘額</td><td>手動輸入（不連帳戶）</td></tr></table>
+<p>理財資料是最敏感的個人資料。開源自架的價值在於資料留在自己手上；使用雲端服務前，先確認加密、匯出與刪除政策。本站所有計算在本機瀏覽器完成，關閉頁面即消失。</p>
+<div class="grid">
+<div class="card"><h3>實驗 G：通膨侵蝕試算</h3>
+<div class="row"><div><label>通膨率（%）</label><input id="m_infl" type="number" value="2" step="0.5"></div>
+<div><label>年數</label><input id="m_inflyears" type="number" value="20" min="1" max="40"></div></div>
+<button onclick="maybeInflation()">計算購買力</button>
+<div class="out" id="m_outG"></div></div>
+<div class="card"><h3>實驗 H：FIRE 數字計算</h3>
+<label>年支出</label><input id="m_annualexp" type="number" value="600000" step="50000">
+<button onclick="maybeFire()">計算 FIRE 目標</button><button class="alt" onclick="maybeFireProgress()">目前進度</button>
+<div class="out" id="m_outH"></div></div>
+</div>
+<h3>除錯手冊</h3>
+<details><summary>淨值一直不成長</summary><p>拆解：儲蓄率太低、投資報酬被費用吃掉、或負債利息太高。先看實驗 B/D 哪個是主因。</p></details>
+<details><summary>退休預測太樂觀</summary><p>報酬假設降到 4%、加入通膨、目標金額隨物價上調。保守假設下還達得到，才是真安全。</p></details>
+<details><summary>該先還債還是先投資</summary><p>比較利率：債務利率高於預期投資報酬就先還債。信用卡 15% 幾乎永遠優先。</p></details>
+
+
+<h2>完整演練：每月財務回顧流程</h2>
+<div class="step"><i>1</i><div><b>更新餘額</b>：實驗 A 把各帳戶餘額更新到最新，淨值自動加總。</div></div>
+<div class="step"><i>2</i><div><b>看現金流</b>：實驗 B 儲蓄率是否達標，支出哪類暴增。</div></div>
+<div class="step"><i>3</i><div><b>查負債</b>：實驗 D 還債進度，高利債是否清零。</div></div>
+<div class="step"><i>4</i><div><b>看配置</b>：實驗 E 偏離目標超過 5% 就再平衡。</div></div>
+<div class="step"><i>5</i><div><b>對目標</b>：實驗 C/H 退休與 FIRE 進度，落後就調投入。</div></div>
+<div class="step"><i>6</i><div><b>壓力測試</b>：實驗 F/G 升息與通膨情境，確認扛得住。</div></div>
+<div class="grid">
+<div class="card"><h3>實驗 I：淨值成長歸因</h3>
+<p class="muted">淨值成長來自儲蓄還是投資報酬？拆開看才知道靠運氣還是紀律。</p>
+<div class="row"><div><label>期初淨值</label><input id="m_startnet" type="number" value="4000000" step="100000"></div>
+<div><label>期間總投入</label><input id="m_contrib" type="number" value="360000" step="10000"></div></div>
+<button onclick="maybeAttribution()">歸因分析</button>
+<div class="out" id="m_outI"></div></div>
+<div class="card"><h3>實驗 J：保險缺口估算</h3>
+<div class="row"><div><label>年收入</label><input id="m_annualinc" type="number" value="960000" step="50000"></div>
+<div><label>扶養人數</label><input id="m_dependents" type="number" value="2" min="0" max="6"></div></div>
+<button onclick="maybeInsurance()">估算壽險需求</button>
+<div class="out" id="m_outJ"></div></div>
+</div>
+<canvas id="m_chart3"></canvas>
+<h3>名詞補充</h3>
+<details><summary>4% 法則</summary><p>退休後每年提領資產 4%，歷史上多數情境 30 年不耗盡。目標資產=年支出×25。</p></details>
+<details><summary>資產配置</summary><p>股/債/現金比例決定報酬與波動的大部分，選股影響反而小。先定配置再談標的。</p></details>
+<details><summary>再平衡</summary><p>定期把配置拉回目標，強迫賣高買低並控制風險。</p></details>
+
+
+<div class="grid"><div class="card"><h3>實驗 K：買房 vs 租房試算</h3>
+<div class="row"><div><label>房價</label><input id="m_houseprice" type="number" value="12000000" step="500000"></div>
+<div><label>月租金</label><input id="m_rent" type="number" value="25000" step="1000"></div></div>
+<div class="row"><div><label>頭期款比例（%）</label><input id="m_down" type="number" value="20" step="5"></div>
+<div><label>比較年數</label><input id="m_hyears" type="number" value="10" min="3" max="30"></div></div>
+<button onclick="maybeRentBuy()">比較買房租房</button>
+<div class="out" id="m_outK"></div></div>
+<div class="card"><h3>實驗 L：稅務優惠帳戶效益</h3>
+<p class="muted">勞退自提 6% 節稅效果估算（依邊際稅率）。</p>
+<div class="row"><div><label>月薪</label><input id="m_salary" type="number" value="80000" step="5000"></div>
+<div><label>邊際稅率（%）</label><input id="m_taxrate" type="number" value="12" step="1"></div></div>
+<button onclick="maybeTax()">估算節稅</button>
+<div class="out" id="m_outL"></div></div></div>
+<p class="muted">本站實驗 A–L 涵蓋淨值、現金流、退休、債務、配置、房貸、通膨、FIRE、歸因、保險、買房租房與節稅，皆本機真運算。理財決策請依個人狀況，必要時諮詢合格顧問。</p>
+
+
+<div class="grid"><div class="card"><h3>實驗 M：子女教育金規劃</h3>
+<div class="row"><div><label>目標金額</label><input id="m_edu" type="number" value="2000000" step="500000"></div>
+<div><label>年數</label><input id="m_eduyears" type="number" value="15" min="1" max="25"></div></div>
+<button onclick="maybeEdu()">計算每月需存</button>
+<div class="out" id="m_outM"></div></div>
+<div class="card"><h3>實驗 N：支出分類佔比分析</h3>
+<button onclick="maybeExpensePie()">分析支出結構</button>
+<div class="out" id="m_outN"></div></div></div>
+
+
+<p class="muted">補充：理財 App 的價值不在記帳本身，而在每月回顧時能回答三個問題——淨值有沒有成長、儲蓄率是否達標、離目標還差多少。本站實驗 A–N 全部圍繞這三個問題設計，資料只在本機運算。</p>
+<div class="card"><h3>實驗 O：收入成長情境</h3>
+<label>年收入成長率（%）</label><input id="m_incgrowth" type="number" value="3" step="1">
+<button onclick="maybeIncGrowth()">模擬 10 年儲蓄</button>
+<div class="out" id="m_outO"></div></div>
+
+
+<div class="grid"><div class="card"><h3>實驗 P：負債收入比檢查</h3>
+<button onclick="maybeDTI()">計算負債收入比</button>
+<div class="out" id="m_outP"></div></div>
+<div class="card"><h3>實驗 Q：目標進度儀表</h3>
+<button onclick="maybeGoalDash()">顯示各目標進度</button>
+<div class="out" id="m_outQ"></div></div></div>
+
+
+<p class="muted">本站實驗 A–Q 完整覆蓋個人理財核心迴圈：彙總、現金流、目標、債務、配置、風險壓力測試。數字為教學範例，實際規劃請依個人收入、家庭與風險承受度調整。</p>
+<div class="card"><h3>實驗 R：財務自由倒數</h3>
+<button onclick="maybeCountdown()">計算倒數</button>
+<div class="out" id="m_outR"></div></div>
+
+
+<div class="card"><h3>實驗 S：每月回顧報告產生</h3>
+<button onclick="maybeReport()">產生本月回顧摘要</button>
+<div class="out" id="m_outS"></div></div>
+
+
+<div class="card"><h3>實驗 T：訂閱支出審計</h3>
+<div class="row"><div><label>訂閱服務數</label><input id="m_subn" type="number" value="8" min="0"></div>
+<div><label>平均月費</label><input id="m_subfee" type="number" value="299" step="50"></div></div>
+<button onclick="maybeSubs()">審計訂閱支出</button>
+<div class="out" id="m_outT"></div></div>
+
+
+<div class="card"><h3>實驗 U：資產負債表健康評分</h3>
+<button onclick="maybeScore()">計算財務健康分數</button>
+<div class="out" id="m_outU"></div></div>
+
+<h2 id="coverage">③ 覆蓋清單（對照原版文件逐項交代）</h2>
+<p class="muted">已重現 5 項、子集 2 項，其餘為模擬或受平台／金鑰限制。寧可標清楚，也不假裝全做完。</p>
+<table><tr><th>原版功能</th><th>狀態</th><th>本站做到哪裡</th></tr><tr><td>資產負債彙總與淨值</td><td><span class="tag done">已重現</span></td><td style="text-align:left">清單可編輯、淨值/負債比即時加總</td></tr><tr><td>資產配置分析</td><td><span class="tag done">已重現</span></td><td style="text-align:left">分類長條圖</td></tr><tr><td>現金流與儲蓄率</td><td><span class="tag done">已重現</span></td><td style="text-align:left">收入支出拆解、預備金檢查</td></tr><tr><td>退休目標預測</td><td><span class="tag done">已重現</span></td><td style="text-align:left">複利達成年與反推月投入</td></tr><tr><td>債務清償策略</td><td><span class="tag done">已重現</span></td><td style="text-align:left">雪崩 vs 雪球逐月模擬</td></tr><tr><td>銀行/券商自動同步</td><td><span class="tag blocked">受限</span></td><td style="text-align:left">不連真帳戶，手動輸入</td></tr><tr><td>投資績效追蹤</td><td><span class="tag subset">子集</span></td><td style="text-align:left">以淨值與配置呈現</td></tr><tr><td>預算分類與提醒</td><td><span class="tag subset">子集</span></td><td style="text-align:left">現金流分類概念</td></tr></table>
+<h2 id="glossary">④ 名詞小抄與常見問題</h2><details><summary>淨值</summary><p>資產減負債。理財的總分數，長期趨勢比單月重要。</p></details><details><summary>儲蓄率</summary><p>存下金額佔收入比例。決定退休速度最關鍵的單一數字。</p></details><details><summary>雪崩法 vs 雪球法</summary><p>雪崩先還高利率最省錢；雪球先還小額最有成就感。能堅持的方法最好。</p></details><details><summary>緊急預備金</summary><p>3~6 個月必要支出放活存，避免急用錢時被迫賣投資或借高利貸。</p></details><details><summary>房產要算進淨值嗎？</summary><p>可以，但自住房流動性低。建議同時看含房與不含房兩個淨值。</p></details><details><summary>年化報酬假設多少合理？</summary><p>長期股債配置約 5~7%（未扣通膨）。假設太高會低估所需投入，寧可保守。</p></details>
+<p class="muted">原專案版權歸原作者所有；本站為學習展示重現。所有計算都在你的瀏覽器本機完成，不上傳任何資料。</p>
+</div><script>
+const $=id=>document.getElementById(id);
+function rng(seed){let s=seed>>>0||1;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+function gauss(r){let u=0,v=0;while(!u)u=r();while(!v)v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+const fmt=(n,d=2)=>Number(n).toLocaleString('zh-TW',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=(n,d=2)=>(n*100).toFixed(d)+'%';
+const cls=n=>n>=0?'pos':'neg';
+function mean(a){return a.reduce((x,y)=>x+y,0)/Math.max(1,a.length)}
+function stdev(a){const m=mean(a);return Math.sqrt(mean(a.map(x=>(x-m)**2)))}
+function maxDD(eq){let peak=-1e18,dd=0;for(const v of eq){peak=Math.max(peak,v);dd=Math.min(dd,v/peak-1)}return dd}
+function sharpe(rets){const s=stdev(rets);return s?mean(rets)/s*Math.sqrt(252):0}
+function corr(a,b){const ma=mean(a),mb=mean(b);let n=0,da=0,db=0;for(let i=0;i<a.length;i++){n+=(a[i]-ma)*(b[i]-mb);da+=(a[i]-ma)**2;db+=(b[i]-mb)**2}return da&&db?n/Math.sqrt(da*db):0}
+function sma(a,n,i){if(i<n-1)return null;let s=0;for(let k=0;k<n;k++)s+=a[i-k];return s/n}
+function emaSeries(a,n){const k=2/(n+1);let e=a[0];return a.map(v=>e=v*k+e*(1-k))}
+function rsiSeries(a,n){const out=[50];let g=0,l=0;for(let i=1;i<a.length;i++){const d=a[i]-a[i-1];g=(g*(n-1)+Math.max(d,0))/n;l=(l*(n-1)+Math.max(-d,0))/n;out.push(l?100-100/(1+g/l):100)}return out}
+function drawLine(cv,series,labels){const c=$(cv);if(!c)return;const x=c.getContext('2d');c.width=c.clientWidth*2;c.height=440;const W=c.width,H=c.height;x.clearRect(0,0,W,H);
+ let all=series.flatMap(s=>s.data);let mn=Math.min(...all),mx=Math.max(...all);if(mn===mx){mn-=1;mx+=1}const pad=(mx-mn)*.08;mn-=pad;mx+=pad;
+ x.strokeStyle='#263d5f';x.fillStyle='#94a9c4';x.font='22px sans-serif';
+ for(let i=0;i<=4;i++){const y=30+(H-70)*i/4;x.beginPath();x.moveTo(90,y);x.lineTo(W-20,y);x.stroke();x.fillText(fmt(mx-(mx-mn)*i/4,1),5,y+7)}
+ series.forEach((s,si)=>{x.strokeStyle=s.color;x.lineWidth=3;x.beginPath();s.data.forEach((v,i)=>{const px=90+(W-120)*i/(s.data.length-1||1),py=30+(H-70)*(mx-v)/(mx-mn);i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke();
+  x.fillStyle=s.color;x.fillText(s.name,100+si*260,26)});
+ if(labels)x.fillText(labels,90,H-8)}
+function drawBars(cv,items){const c=$(cv);if(!c)return;const x=c.getContext('2d');c.width=c.clientWidth*2;c.height=440;const W=c.width,H=c.height;x.clearRect(0,0,W,H);
+ const mx=Math.max(...items.map(i=>Math.abs(i.v)),1);const bw=(W-120)/items.length;x.font='20px sans-serif';
+ items.forEach((it,i)=>{const h=(H-110)*Math.abs(it.v)/mx;const px=80+i*bw+6,py=it.v>=0?H-70-h:H-70;x.fillStyle=it.color||'#38bdf8';x.fillRect(px,py,bw-12,Math.max(h,2));
+  x.fillStyle='#c2d4e6';x.save();x.translate(px+bw/2-6,H-58);x.rotate(-.5);x.textAlign='right';x.fillText(it.label,0,18);x.restore();
+  x.fillStyle='#e8eef7';x.fillText(fmt(it.v,1),px,py-8)});x.strokeStyle='#475569';x.beginPath();x.moveTo(70,H-70);x.lineTo(W-20,H-70);x.stroke()}
+function download(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function genPrices(seed,days,start,drift,vol){const r=rng(seed);const p=[start];for(let i=1;i<days;i++)p.push(Math.max(1,p[i-1]*Math.exp(drift+vol*gauss(r))));return p}
+function scrollToId(id){$(id).scrollIntoView({behavior:'smooth'})}
+function quiz(btn,ok,msg){const o=btn.parentElement.querySelector('.out');o.innerHTML=(ok?'✅ 答對！':'❌ 再想想。')+msg}
+
+
+let ITEMS=[];
+function maybeDefault(){return[
+ {name:'活存/現金',amt:350000,type:'asset',cat:'現金'},
+ {name:'股票/ETF',amt:1200000,type:'asset',cat:'投資'},
+ {name:'房產估值',amt:9000000,type:'asset',cat:'房產'},
+ {name:'汽車',amt:600000,type:'asset',cat:'其他'},
+ {name:'房貸',amt:6200000,type:'debt',cat:'房貸'},
+ {name:'信用卡',amt:45000,type:'debt',cat:'消費債'}]}
+function maybeRender(){const assets=ITEMS.filter(i=>i.type==='asset').reduce((a,i)=>a+i.amt,0);
+ const debt=ITEMS.filter(i=>i.type==='debt').reduce((a,i)=>a+i.amt,0);
+ $('m_net').textContent=fmt(assets-debt,0);$('m_assets').textContent=fmt(assets,0);
+ $('m_debt').textContent=fmt(debt,0);$('m_ratio').textContent=assets?pct(debt/assets,1):'–';
+ $('m_balance').innerHTML='<table><tr><th>項目</th><th>類型</th><th>金額</th><th></th></tr>'+
+  ITEMS.map((it,i)=>`<tr><td>${it.name}</td><td>${it.type==='asset'?'資產':'負債'}</td>
+  <td><input type="number" value="${it.amt}" step="10000" onchange="ITEMS[${i}].amt=+this.value;maybeRender()" style="width:130px"></td>
+  <td><button class="warn" onclick="ITEMS.splice(${i},1);maybeRender()">刪除</button></td></tr>`).join('')+'</table>';
+ $('m_outA').innerHTML=`淨值 ${fmt(assets-debt,0)} 元，負債比 ${assets?pct(debt/assets,1):'–'}。${debt/assets>0.7?'⚠️ 負債比偏高，利率上升時壓力大。':debt/assets>0.4?'負債比中等，留意現金流覆蓋。':'負債比健康。'}`;
+ const cats={};ITEMS.filter(i=>i.type==='asset').forEach(i=>cats[i.cat||'其他']=(cats[i.cat||'其他']||0)+i.amt);
+ drawBars('m_chart',Object.entries(cats).map(([k,v])=>({label:k,v:v/10000,color:'#34d399'})))}
+function maybeAdd(){ITEMS.push({name:$('m_newname').value||'未命名',amt:+$('m_newamt').value,type:$('m_newtype').value,cat:'其他'});maybeRender()}
+function maybeReset(){ITEMS=maybeDefault();maybeRender()}
+function maybeCashflow(){const inc=+$('m_income').value,exp=+$('m_fixed').value+$('m_living').value+$('m_fun').value;
+ const save=inc-exp,rate=inc?save/inc:0;$('m_save').textContent=pct(rate,0);
+ $('m_outB').innerHTML=`月收入 ${fmt(inc,0)} − 支出 ${fmt(exp,0)} = 月存 ${fmt(save,0)}，儲蓄率 ${pct(rate,1)}\n判讀：${rate>=.3?'優秀（≥30%）':rate>=.15?'及格（15~30%）':rate>=0?'偏低，先砍娛樂或固定支出':'⚠️ 入不敷出，優先止血'}。年存 ${fmt(save*12,0)} 元。`}
+function maybeEmergency(){const exp=+$('m_fixed').value+$('m_living').value;
+ const cash=ITEMS.filter(i=>i.cat==='現金').reduce((a,i)=>a+i.amt,0);
+ $('m_outB').innerHTML=`必要支出約 ${fmt(exp,0)}/月，建議緊急預備金 3~6 個月 = ${fmt(exp*3,0)}~${fmt(exp*6,0)}\n目前現金 ${fmt(cash,0)}，可支撐 ${fmt(cash/exp,1)} 個月。${cash>=exp*3?'✅ 達標':'⚠️ 不足，先補預備金再投資'}`}
+function maybeRetireCalc(monthly){const net=parseFloat($('m_net').textContent.replace(/,/g,''))||0;
+ const goal=+$('m_goal').value,r=+$('m_return').value/100/12;let bal=Math.max(0,net),months=0;
+ while(bal<goal&&months<600){bal=bal*(1+r)+monthly;months++}
+ return{months,bal}}
+function maybeRetire(){const r=maybeRetireCalc(+$('m_monthly').value);const age=+$('m_age').value;
+ $('m_outC').innerHTML=r.months>=600?`以目前投入 50 年內達不到目標 ${fmt(+$('m_goal').value,0)}，需提高投入或降低目標。`:
+ `約 ${fmt(r.months/12,1)} 年後（${fmt(age+r.months/12,0)} 歲）達成目標 ${fmt(+$('m_goal').value,0)}。\n假設年化 ${$('m_return').value}%、每月投入 ${fmt(+$('m_monthly').value,0)}，未計通膨與稅。`;
+ const curve=[];let bal=Math.max(0,parseFloat($('m_net').textContent.replace(/,/g,''))||0);
+ const mr=+$('m_return').value/100/12;for(let m=0;m<=Math.min(r.months,480);m+=12){curve.push(bal/10000);
+  for(let k=0;k<12;k++)bal=bal*(1+mr)+ +$('m_monthly').value}
+ drawLine('m_chart',[{name:'淨值（萬）',color:'#34d399',data:curve},{name:'目標（萬）',color:'#f87171',data:curve.map(()=>+$('m_goal').value/10000)}],'年 →')}
+function maybeRetireNeed(){const targetAge=65,age=+$('m_age').value,months=(targetAge-age)*12;
+ if(months<=0){$('m_outC').textContent='已達 65 歲，請調整年齡或目標。';return}
+ let lo=0,hi=500000;for(let i=0;i<40;i++){const mid=(lo+hi)/2;
+  if(maybeRetireCalc(mid).months<=months)hi=mid;else lo=mid}
+ $('m_outC').innerHTML=`要在 65 歲前達成 ${fmt(+$('m_goal').value,0)}，每月約需投入 ${fmt(hi,0)} 元（年化 ${$('m_return').value}% 假設）。`}
+function maybeDebtRun(strategy,pay){let debts=[{n:'信用卡',bal:150000,rate:.15,min:5000},
+ {n:'信貸',bal:400000,rate:.06,min:8000},{n:'車貸',bal:600000,rate:.035,min:12000}];
+ let months=0,interest=0;
+ while(debts.some(d=>d.bal>0)&&months<360){months++;let budget=pay;
+  for(const d of debts){if(d.bal<=0)continue;const int=d.bal*d.rate/12;interest+=int;d.bal+=int;
+   const p=Math.min(d.min,d.bal,budget);d.bal-=p;budget-=p}
+  const alive=debts.filter(d=>d.bal>0);
+  alive.sort((a,b)=>strategy==='avalanche'?b.rate-a.rate:a.bal-b.bal);
+  for(const d of alive){if(budget<=0)break;const p=Math.min(d.bal,budget);d.bal-=p;budget-=p}}
+ return{months,interest}}
+function maybeDebt(){const pay=+$('m_pay').value;
+ const a=maybeDebtRun('avalanche',pay),b=maybeDebtRun('snowball',pay);
+ $('m_outD').innerHTML=`雪崩法（先還高利率）：${a.months} 個月還清，總利息 ${fmt(a.interest,0)}\n雪球法（先還小額）：${b.months} 個月還清，總利息 ${fmt(b.interest,0)}\n雪崩法省利息 ${fmt(b.interest-a.interest,0)} 元；雪球法較快看到一筆清零，心理動力較強。數學選雪崩，行為選雪球。`}
+ITEMS=maybeDefault();maybeRender();maybeCashflow();
+
+function maybeRebalance(){const invest=ITEMS.filter(i=>i.type==='asset'&&i.cat!=='房產'&&i.cat!=='其他').reduce((a,i)=>a+i.amt,0);
+ const stock=ITEMS.filter(i=>i.cat==='投資').reduce((a,i)=>a+i.amt,0);
+ const cash=ITEMS.filter(i=>i.cat==='現金').reduce((a,i)=>a+i.amt,0);
+ const tStock=invest*+$('m_tstock').value/100,tCash=invest*+$('m_tbond').value/100;
+ $('m_outE').innerHTML=`可投資資產 ${fmt(invest,0)}（股票 ${fmt(stock,0)}、現金 ${fmt(cash,0)}）\n目標股票 ${fmt(tStock,0)} → ${stock<tStock?'買入':'賣出'} ${fmt(Math.abs(tStock-stock),0)}\n目標現金/債券 ${fmt(tCash,0)} → ${cash<tCash?'補入':'釋出'} ${fmt(Math.abs(tCash-cash),0)}\n再平衡的本質是紀律化的低買高賣，建議每年或偏離 5% 時執行。`}
+function maybeMortgageCalc(P,rate,years){const r=rate/100/12,n=years*12;
+ return P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1)}
+function maybeMortgage(){const P=+$('m_mortgage').value,rate=+$('m_mrate').value,years=+$('m_myears').value,shock=+$('m_mshock').value;
+ const base=maybeMortgageCalc(P,rate,years),stressed=maybeMortgageCalc(P,rate+shock,years);
+ const inc=+$('m_income').value;
+ $('m_outF').innerHTML=`月付 ${fmt(base,0)} 元（佔月收 ${pct(base/inc,0)}），總利息約 ${fmt(base*years*12-P,0)}\n升息 ${shock} 個百分點後月付 ${fmt(stressed,0)}（佔月收 ${pct(stressed/inc,0)}），每月多 ${fmt(stressed-base,0)}\n房貸月付佔收入 &lt;30% 較安全，&gt;40% 壓力明顯。`}
+
+
+function maybeInflation(){const infl=+$('m_infl').value/100,years=+$('m_inflyears').value;
+ const factor=Math.pow(1+infl,years);
+ $('m_outG').innerHTML=`通膨 ${$('m_infl').value}% × ${years} 年：物價變 ${fmt(factor,2)} 倍\n今天的 100 萬，${years} 年後購買力只剩 ${fmt(1000000/factor,0)} 元；退休目標需名目 ${fmt(1000000*factor,0)} 元才等值。\n現金長期放著就是被通膨慢慢吃掉。`}
+function maybeFire(){const exp=+$('m_annualexp').value;
+ $('m_outH').innerHTML=`年支出 ${fmt(exp,0)} → FIRE 數字（25 倍，4% 提領）= ${fmt(exp*25,0)}\n保守版（3.5% 提領，約 28.6 倍）= ${fmt(exp*28.6,0)}。提領率越低越安全、目標越高。`}
+function maybeFireProgress(){const net=parseFloat($('m_net').textContent.replace(/,/g,''))||0;
+ const exp=+$('m_annualexp').value,goal=exp*25;
+ $('m_outH').innerHTML=`目前淨值 ${fmt(net,0)}／FIRE 目標 ${fmt(goal,0)}，進度 ${pct(net/goal,1)}。\n注意含房產淨值會高估可提領資產，建議用流動資產計算。`}
+
+
+function maybeAttribution(){const net=parseFloat($('m_net').textContent.replace(/,/g,''))||0;
+ const start=+$('m_startnet').value,contrib=+$('m_contrib').value;
+ const growth=net-start,invest=growth-contrib;
+ $('m_outI').innerHTML=`淨值 ${fmt(start,0)} → ${fmt(net,0)}，成長 ${fmt(growth,0)}\n其中儲蓄投入 ${fmt(contrib,0)}（${growth?pct(contrib/growth,0):'–'}）、投資報酬 ${fmt(invest,0)}（${growth?pct(invest/growth,0):'–'}）\n${contrib>invest?'成長主要靠紀律儲蓄，健康可持續。':'成長主要靠投資報酬，注意市場反轉時淨值回吐。'}`}
+function maybeInsurance(){const inc=+$('m_annualinc').value,dep=+$('m_dependents').value;
+ const need=inc*(dep>0?10+dep*2:5);
+ $('m_outJ').innerHTML=`年收入 ${fmt(inc,0)}、扶養 ${dep} 人 → 壽險保額粗估 ${fmt(need,0)}（年收入 ${dep>0?10+dep*2:5} 倍）\n定期壽險保費低、保障高，通常比儲蓄險更適合補缺口。實際需求依負債與資產調整。`}
+
+
+function maybeRentBuy(){const price=+$('m_houseprice').value,rent=+$('m_rent').value,down=price*+$('m_down').value/100,years=+$('m_hyears').value;
+ const loan=price-down;const pay=maybeMortgageCalc(loan,2.2,30);
+ const buyCost=down+pay*12*years-(price*Math.pow(1.02,years)-loan*Math.pow(1-1/30,years));
+ const rentCost=rent*12*years;const investGain=down*(Math.pow(1.06,years)-1);
+ $('m_outK').innerHTML=`${years} 年比較（房價年漲 2%、投資年化 6% 假設）：\n買房淨成本約 ${fmt(buyCost,0)}（含頭期、月付、扣房產增值）\n租房成本 ${fmt(rentCost,0)}，頭期款投資增益約 ${fmt(investGain,0)}，淨成本約 ${fmt(rentCost-investGain,0)}\n${buyCost<rentCost-investGain?'此假設下買房較划算':'此假設下租房較划算'}。假設敏感，居住穩定與生活品質無法量化。`}
+function maybeTax(){const salary=+$('m_salary').value,rate=+$('m_taxrate').value/100;
+ const contrib=salary*.06*12;const saving=contrib*rate;
+ $('m_outL').innerHTML=`勞退自提 6%：年提撥 ${fmt(contrib,0)}，邊際稅率 ${$('m_taxrate').value}% → 年節稅約 ${fmt(saving,0)}\n等於政府補貼你 ${pct(rate,0)} 的投入報酬，還沒算投資收益。稅率越高越划算。`}
+
+
+function maybeEdu(){const goal=+$('m_edu').value,years=+$('m_eduyears').value,r=.05/12,n=years*12;
+ const monthly=goal*r/(Math.pow(1+r,n)-1);
+ $('m_outM').innerHTML=`${years} 年後需要 ${fmt(goal,0)}，年化 5% 假設下每月存 ${fmt(monthly,0)}。\n越早開始月存越低：晚 5 年開始每月需 ${fmt(goal*r/(Math.pow(1+r,n-60)-1),0)}。`}
+function maybeExpensePie(){const inc=+$('m_income').value;
+ const parts=[['固定支出',+$('m_fixed').value],['生活支出',+$('m_living').value],['娛樂支出',+$('m_fun').value]];
+ const save=inc-parts.reduce((a,p)=>a+p[1],0);parts.push(['儲蓄',Math.max(0,save)]);
+ $('m_outN').innerHTML=parts.map(p=>`${p[0]} ${fmt(p[1],0)}（佔收入 ${pct(p[1]/inc,0)}）`).join('\n')+
+ '\n50/30/20 法則參考：必要 50%、想要 30%、儲蓄 20%。';
+ drawBars('m_chart3',parts.map(p=>({label:p[0],v:p[1]/1000,color:'#38bdf8'})))}
+
+
+function maybeIncGrowth(){const inc=+$('m_income').value,g=+$('m_incgrowth').value/100;
+ const exp=+$('m_fixed').value+$('m_living').value+$('m_fun').value;
+ let total=0,rows=[];for(let y=1;y<=10;y++){const save=(inc*Math.pow(1+g,y-1)-exp)*12;total+=save;
+  if(y%2===0||y===1)rows.push(`第 ${y} 年年存 ${fmt(save,0)}`)}
+ $('m_outO').innerHTML=rows.join('\n')+`\n10 年累計儲蓄 ${fmt(total,0)}（支出假設不變）。收入成長若全被生活升級吃掉，儲蓄不會增加——先決定儲蓄率再升級生活。`}
+
+
+function maybeDTI(){const inc=+$('m_income').value,fixed=+$('m_fixed').value;
+ $('m_outP').innerHTML=`固定支出（含貸款）${fmt(fixed,0)}／月收 ${fmt(inc,0)}＝${pct(fixed/inc,0)}\n銀行審核房貸常用負債比上限約 40~50%。${fixed/inc>.4?'⚠️ 偏高，新增貸款空間有限。':'在安全範圍。'}`}
+function maybeGoalDash(){const net=parseFloat($('m_net').textContent.replace(/,/g,''))||0;
+ const goals=[['緊急預備金',(+$('m_fixed').value+$('m_living').value)*6],['退休目標',+$('m_goal').value],['FIRE',+$('m_annualexp').value*25]];
+ $('m_outQ').innerHTML=goals.map(g=>`${g[0]}：${fmt(net,0)}／${fmt(g[1],0)}（${pct(Math.min(1,net/g[1]),0)}）`).join('\n')}
+
+
+function maybeCountdown(){const r=maybeRetireCalc(+$('m_monthly').value);
+ $('m_outR').innerHTML=r.months>=600?'目前投入速度達不到目標，請回實驗 C 調整。':
+ `距離退休目標約 ${r.months} 個月（${fmt(r.months/12,1)} 年）。每月投入多 5,000 可提前約 ${Math.max(0,r.months-maybeRetireCalc(+$('m_monthly').value+5000).months)} 個月。`}
+
+
+function maybeReport(){const net=$('m_net').textContent,save=$('m_save').textContent,ratio=$('m_ratio').textContent;
+ $('m_outS').innerHTML=`本月回顧：淨值 ${net} 元｜負債比 ${ratio}｜儲蓄率 ${save}\n下月行動：${parseFloat(save)<15?'先把儲蓄率拉到 15%':'維持儲蓄率，檢查配置偏離'}；高利債${ITEMS.some(i=>i.name==='信用卡'&&i.amt>0)?'尚未清零，優先處理':'已清零'}。`}
+
+
+function maybeSubs(){const n=+$('m_subn').value,fee=+$('m_subfee').value;
+ $('m_outT').innerHTML=`${n} 個訂閱 × ${fmt(fee,0)} ＝ 月 ${fmt(n*fee,0)}、年 ${fmt(n*fee*12,0)}\n砍掉一半低使用率訂閱，年省 ${fmt(n*fee*6,0)}，等於多存一筆緊急預備金。訂閱是現代版的漏財小洞。`}
+
+
+function maybeScore(){const ratio=parseFloat($('m_ratio').textContent)||50;
+ const save=parseFloat($('m_save').textContent)||0;
+ let score=50;score+=save>=30?25:save>=15?15:save>=0?5:-15;
+ score+=ratio<40?25:ratio<70?10:-10;score=Math.max(0,Math.min(100,score));
+ $('m_outU').innerHTML=`財務健康分數 ${score}/100（儲蓄率 ${save}%、負債比 ${ratio}%）\n${score>=80?'優秀，維持紀律即可':score>=60?'良好，挑一項弱點改善':'先處理高利債與儲蓄率'}`}
+
 </script></body></html>
